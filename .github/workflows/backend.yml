@@ -1,0 +1,108 @@
+name: Backend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - docker/**
+      - pontoon/**
+      - requirements/**
+      - .github/workflows/backend.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - docker/**
+      - pontoon/**
+      - requirements/**
+      - .github/workflows/backend.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    name: pytest
+    env:
+      UV_SYSTEM_PYTHON: 1
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: pontoon
+          POSTGRES_PASSWORD: pontoon
+          POSTGRES_DB: pontoon
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pontoon"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/requirements/*.txt
+          # Version should match the one used in docker/Dockerfile*
+          version: "0.13.13"
+      - name: Install requirements
+        run: uv pip install -r requirements/2-dev.txt
+      - name: Install pip-licenses
+        run: uv pip install 'pip-licenses==5.0.0'
+      - name: Check licenses
+        run: |
+          pip-licenses
+          pip-licenses --fail-on="GNU General Public License (GPL)" --ignore-packages text-unidecode translate-toolkit
+      # Set environment variables
+      - run: uv pip install pytest-dotenv
+      - run: >
+          sed
+          -e 's#^DATABASE_URL=.*#DATABASE_URL=postgres://pontoon:pontoon@localhost/pontoon#'
+          -e '/^SITE_URL=/d'
+          docker/config/server.env.template > .env
+      # Run collectstatic with minimal dependencies, skipping the actual front-end build
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: '24' }
+      - run: npm install
+        working-directory: pontoon
+      - run: mkdir -p translate/dist translate/public
+      - run: zensical build -f documentation/zensical.toml
+      - run: python manage.py collectstatic
+
+      # Check if there are missing migrations
+      - name: Verify missing migrations
+        run: python manage.py makemigrations --check
+
+      # Confirm that requirements have been correctly compiled.
+      # Ignore comments and empty lines.
+      - name: Check compiled requirements
+        run: |
+          bash docker/compile_requirements.sh
+          for file in requirements/*.txt; do
+            if ! diff <(grep -vE '^\s*#|^\s*$' "$file") <(git show HEAD:"$file" | grep -vE '^\s*#|^\s*$'); then
+              echo "Error: $file is not up to date. Please run 'make requirements' and commit the changes."
+              exit 1
+            fi
+          done
+
+      - name: Run tests
+        env:
+          COVERAGE_CORE: sysmon
+        run: pytest -n auto --cov-report=xml:pontoon/coverage.xml --cov=.
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          flags: backend
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

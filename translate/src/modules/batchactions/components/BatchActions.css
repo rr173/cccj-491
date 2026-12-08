@@ -1,0 +1,197 @@
+.batch-actions {
+  height: 100%;
+  line-height: 22px;
+}
+
+.batch-actions .topbar {
+  background: var(--translation-background-2);
+  border-bottom: 1px solid var(--main-border-1);
+  padding: 12px 10px 13px;
+}
+
+.batch-actions .topbar .selecting {
+  color: var(--translation-soft-color);
+  float: right;
+  margin-top: 2px;
+}
+
+.batch-actions .topbar button {
+  background: none;
+  border: none;
+  color: var(--translation-soft-color);
+  font-weight: 300;
+  padding: 0;
+}
+
+.batch-actions .topbar button:hover {
+  color: var(--accent-color);
+}
+
+.batch-actions .topbar button.select-all {
+  float: left;
+}
+
+.batch-actions .topbar button.selected-count {
+  float: right;
+}
+
+.batch-actions .topbar button.selected-count .stress {
+  color: var(--accent-color-alt);
+}
+
+.batch-actions .topbar button .fas {
+  padding-right: 5px;
+}
+
+.batch-actions .topbar .selected-count .fa-times {
+  display: inline;
+}
+
+.batch-actions .actions-panel {
+  overflow: auto;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.batch-actions .actions-panel > div {
+  margin: 0 auto;
+  min-width: 300px;
+  padding: 20px;
+  width: 50%;
+}
+
+.batch-actions .actions-panel h2 {
+  color: var(--translation-soft-color);
+  font-size: 14px;
+  font-weight: 300;
+  padding-bottom: 10px;
+}
+
+.batch-actions .actions-panel .intro p {
+  color: var(--translation-secondary-color);
+  font-style: italic;
+}
+
+.batch-actions .actions-panel .intro p .stress {
+  color: var(--danger-color);
+}
+
+.batch-actions .actions-panel button,
+.batch-actions .actions-panel input {
+  display: block;
+  width: 100%;
+}
+
+.batch-actions .actions-panel button {
+  background: var(--accent-background);
+  border: none;
+  border-radius: 3px;
+  color: var(--fill-text-color);
+  font-weight: 600;
+  padding: 15px 5px;
+  position: relative;
+}
+
+.batch-actions .actions-panel button.approve-all {
+  margin-bottom: 10px;
+}
+
+.batch-actions .actions-panel button .fas {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  opacity: 0.5;
+}
+
+.batch-actions .actions-panel button.reject-all {
+  background: var(--danger-background);
+}
+
+.batch-actions .actions-panel input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--translation-border);
+  color: var(--translation-color);
+  float: none;
+  margin-bottom: 10px;
+  padding: 15px 0 5px;
+}
+
+.batch-actions .copy-from-locale #copy-locale-form {
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+  gap: 10px;
+  width: 100%;
+}
+
+.batch-actions .copy-from-locale {
+  padding: 0;
+}
+
+.batch-actions .copy-from-locale .copy-from-locale-btn {
+  margin-top: 0;
+}
+
+.batch-actions .copy-from-locale .locale-menu,
+.batch-actions .copy-from-locale .copy-from-locale-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.batch-actions .actions-panel .locale-menu-trigger {
+  margin-top: 0;
+}
+
+#copy-locale-form .locale-menu button {
+  text-align: center;
+  text-align-last: center;
+  border: none;
+  border-radius: 3px;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--translation-color);
+  background-color: var(--button-background-1);
+  font-weight: 600;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 12px;
+  gap: 10px;
+}
+
+#copy-locale-form .locale-menu button.is-open {
+  border-radius: 0 0 3px 3px;
+}
+
+.batch-actions .actions-panel .locale-menu-search input {
+  border-bottom: none;
+  padding: 4px 3px 3px;
+  margin: 0;
+  font-weight: 300;
+  width: 100%;
+  color: var(--input-color-1);
+}
+
+/* Remove highlight in Chrome */
+.batch-actions .actions-panel input:focus {
+  outline: none;
+}
+
+/* Remove cancel button in Chrome */
+.batch-actions .actions-panel input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Style placeholder color in Chrome */
+.batch-actions .actions-panel input::-webkit-input-placeholder {
+  color: var(--translation-secondary-color);
+}

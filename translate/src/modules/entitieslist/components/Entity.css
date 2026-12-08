@@ -1,0 +1,122 @@
+.entity {
+  color: var(--translation-color);
+  cursor: pointer;
+  line-height: 2rem;
+  padding: 10px 25px 10px 43px;
+  position: relative;
+  vertical-align: baseline;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+}
+
+.entity.checked,
+.entity.selected,
+.entity.sibling:hover,
+.entity:hover {
+  background-color: var(--background-hover-1);
+}
+
+.entity > div {
+  line-height: 20px;
+}
+
+.entity mark.search {
+  background: var(--match-background);
+  color: var(--match-color);
+  font-weight: normal;
+  font-style: inherit;
+  border-radius: 2px;
+}
+
+.entity .source-string,
+.entity .translation-string {
+  color: var(--translation-color);
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 3px;
+  width: 100%;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.entity .translation-string {
+  color: var(--translation-secondary-color);
+  min-height: 20px;
+  text-align: start;
+}
+
+.entity .translation-string[data-script='Latn'],
+.entity .translation-string[data-script='Grek'],
+.entity .translation-string[data-script='Cyrl'] {
+  font-style: italic;
+}
+
+.entity .indicator {
+  display: none;
+  color: var(--translation-soft-color);
+  position: absolute;
+  top: 26px;
+  right: 10px;
+}
+
+/* Make selection area bigger and fit the entire row for easier use */
+.entity > .status {
+  margin: -13px -13px -13px -16px;
+  padding: 13px 13px 13px 16px;
+  font-size: 16px;
+}
+
+.entity .status.fas {
+  left: 16px;
+  top: 13px;
+  position: absolute;
+}
+
+.entity .status:before {
+  color: var(--status-missing-color);
+  content: '';
+}
+
+.entity.batch-editable .status:hover:before {
+  content: '';
+}
+
+.entity.batch-editable.checked > .status:before {
+  content: '';
+}
+
+.entity.approved .status:before {
+  color: var(--status-translated-color);
+}
+
+.entity.pretranslated .status:before {
+  color: var(--status-pretranslated-color);
+}
+
+.entity.errors .status:before {
+  color: var(--status-error-color);
+}
+
+.entity.warnings .status:before {
+  color: var(--status-warning-color);
+}
+
+.entity.sibling {
+  background-color: var(--translation-background-2);
+}
+
+.entity .sibling-entities-icon {
+  color: var(--translation-secondary-color);
+  left: 17px;
+  top: 39px;
+  position: absolute;
+  margin: 0 -13px -13px -17px;
+  padding: 0 13px 13px 17px;
+  font-size: 14px;
+}
+
+.entity .sibling-entities-icon:hover {
+  color: var(--accent-color);
+}

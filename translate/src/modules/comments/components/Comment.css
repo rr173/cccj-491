@@ -1,0 +1,110 @@
+.comments-list ul .comment {
+  padding-bottom: 10px;
+}
+
+.comments-list .comment a {
+  color: var(--accent-color);
+  font-weight: 400;
+}
+
+.comments-list
+  .comment
+  .container
+  .content
+  a[href^='/contributors/']:not(.comment-author) {
+  background-color: var(--highlight-background);
+  padding: 0 2px;
+  border-radius: 2px;
+  unicode-bidi: isolate;
+}
+
+.comments-list .comment .container .content p {
+  unicode-bidi: plaintext;
+}
+
+.comments-list .comment .container .content .Linkify {
+  display: block;
+}
+
+.comments-list .comment-author {
+  margin-right: 4px;
+}
+
+.comments-list .comment .content {
+  background-color: var(--translation-background-2);
+  border: solid 1px var(--translation-background-2);
+  border-radius: 4px;
+  display: flex;
+  font-size: 11px;
+  padding: 6px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.comments-list .comment .content p,
+.comments-list .comment .content span {
+  color: var(--translation-soft-color);
+}
+
+.comments-list .comment .content p:first-child {
+  display: inline;
+}
+
+.comments-list .comment .info {
+  color: var(--translation-secondary-color);
+  font-size: 11px;
+  font-weight: 300;
+  margin-top: -2px;
+  padding-left: 8px;
+}
+
+.comments-list .comment .info .pin-button:before {
+  content: '•';
+  padding: 0 3px 0 3px;
+  color: var(--translation-secondary-color);
+}
+
+.comments-list .comment .info .pin-button {
+  background-color: transparent;
+  border: none;
+  color: var(--translation-secondary-color);
+  font-size: 11px;
+  font-weight: 300;
+  padding: 0;
+}
+
+.comments-list .comment .info .delete-button:before {
+  content: '•';
+  padding: 0 3px 0 3px;
+  color: var(--translation-secondary-color);
+}
+
+.comments-list .comment .info .delete-button {
+  background-color: transparent;
+  border: none;
+  color: var(--translation-secondary-color);
+  font-size: 11px;
+  font-weight: 300;
+  padding: 0;
+}
+
+.comments-list .comment .info .delete-button:hover {
+  color: var(--danger-color);
+}
+
+.comments-list .comment .info .pin-button:hover {
+  color: var(--accent-color);
+}
+
+.comments-list .comment .comment-pin {
+  color: var(--accent-color);
+  font-size: 9px;
+  position: absolute;
+  right: 4px;
+  top: -10px;
+}
+
+.comments-list .comment .comment-pin .fas {
+  padding-right: 2px;
+}

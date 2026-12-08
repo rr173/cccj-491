@@ -1,0 +1,58 @@
+.history .translation .user-avatar {
+  padding-right: 8px;
+  position: relative;
+  top: 3px;
+}
+
+.history .translation .user-avatar img {
+  border-radius: 6px;
+  border: 2px solid var(--avatar-border);
+}
+
+.history .translation:hover .user-avatar img {
+  border-color: var(--translation-border);
+}
+
+.user-avatar .avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.user-avatar .avatar-container .user-banner {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 20%);
+  background-color: var(--background-1);
+  opacity: 0.8;
+  font-size: 9px;
+  line-height: 2;
+  font-weight: bold;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.comment .user-avatar .avatar-container .user-banner {
+  font-size: 7px;
+}
+
+.user-avatar .avatar-container .user-banner.ADMIN {
+  color: var(--user-admin);
+}
+
+.user-avatar .avatar-container .user-banner.PM {
+  color: var(--user-pm);
+}
+
+.user-avatar .avatar-container .user-banner.MNGR {
+  color: var(--user-manager);
+}
+
+.user-avatar .avatar-container .user-banner.TRNSL {
+  color: var(--user-translator);
+}
+
+.user-avatar .avatar-container .user-banner.NEW {
+  color: var(--user-new);
+}

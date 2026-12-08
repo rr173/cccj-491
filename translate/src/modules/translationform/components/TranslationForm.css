@@ -1,0 +1,194 @@
+.translationform {
+  background: var(--editor-form-background);
+  line-height: 22px;
+  padding: 10px 10px 0;
+}
+
+.translationform table {
+  width: 100%;
+}
+
+.translationform td:first {
+  width: calc(25% - 5px);
+}
+
+.translationform td:last-child {
+  width: 75%;
+}
+
+.translationform label {
+  background: transparent;
+  border: 1px solid var(--translation-border);
+  box-sizing: border-box;
+  color: var(--translation-secondary-color);
+  display: block;
+  font-weight: normal;
+  margin: 2px 5px 2px 0;
+  padding: 1px 4px;
+}
+
+.translationform label > :not(:last-child)::after {
+  content: '·';
+  color: var(--accent-color-alt);
+  padding: 0 3px;
+}
+
+.translationform label .stress {
+  color: var(--accent-color-alt);
+}
+
+.translationform .accesskey-input {
+  background: var(--editor-background);
+  border: none;
+  box-sizing: border-box;
+  caret-color: var(--editor-color);
+  color: var(--editor-color);
+  float: left;
+  font-size: 14px;
+  height: 26px;
+  margin: 2px 3px 2px 0;
+  text-align: center;
+  width: 24px;
+}
+
+.translationform .accesskey-input:focus {
+  outline: none;
+}
+
+.translationform .accesskeys {
+  float: right;
+  margin: 2px 0 -1px;
+  width: calc(100% - 27px);
+}
+
+.translationform .accesskeys .key {
+  border: 1px solid var(--translation-border);
+  background: var(--translation-background-2);
+  color: var(--translation-color);
+  cursor: pointer;
+  display: inline-block;
+  line-height: 24px;
+  margin-bottom: 3px;
+  margin-right: 3px;
+  padding: 0;
+  text-align: center;
+  vertical-align: top;
+  width: 26px;
+}
+
+.translationform .accesskeys .key.active,
+.translationform .accesskeys .key:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.translationform .accesskeys .key.active {
+  background: var(--accent-background);
+  color: var(--fill-text-color);
+}
+
+.translationform .accesskeys .key:disabled {
+  cursor: default;
+}
+
+.cm-editor {
+  background: var(--editor-background);
+  color: var(--editor-color);
+  font-size: 14px;
+  padding: 6px 0;
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-editor .cm-scroller {
+  font-family: inherit;
+  line-height: 22px;
+  padding: 0 8px 0 4px;
+}
+
+.cm-editor .cm-content {
+  caret-color: var(--editor-color);
+}
+
+.cm-editor .cm-cursor,
+.cm-editor .cm-dropCursor {
+  border-left-color: var(--editor-color);
+}
+
+.cm-editor ::selection {
+  background: var(--editor-selection-background);
+}
+
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused
+  > .cm-scroller
+  > .cm-selectionLayer
+  .cm-selectionBackground {
+  background: var(--editor-selection-background);
+}
+
+.cm-editor .cm-placeholder {
+  color: var(--editor-placeholder-color);
+}
+
+.cm-completionIcon {
+  display: none !important;
+}
+
+.cm-tooltip {
+  border: 1px solid var(--main-border-1) !important;
+  background-color: var(--popup-background-2) !important;
+  padding: 10px 12px;
+}
+
+.cm-tooltip-autocomplete ul li {
+  align-items: center;
+  color: var(--translation-secondary-color) !important;
+  display: flex;
+  font-size: 13px;
+  height: 22px;
+}
+
+.cm-tooltip-autocomplete ul li .cm-completionLabel .cm-completionMatchedText {
+  text-decoration: none;
+  color: var(--match-color);
+}
+
+.cm-tooltip-autocomplete ul li[aria-selected] {
+  background: var(--highlight-background) !important;
+  color: var(--translation-color) !important;
+}
+
+.cm-tooltip-autocomplete ul li .cm-completionDetail {
+  margin-inline-start: auto;
+  margin-inline-end: 0.5em;
+}
+
+.singlefield .cm-content,
+.singlefield .cm-gutter {
+  min-height: calc(100px - 12px);
+}
+
+.translationform .cm-editor {
+  margin: 2px 0;
+  padding: 0;
+}
+
+.translationform .cm-scroller {
+  padding: 0;
+}
+
+.translationform .cm-content {
+  padding: 2px 0;
+}
+
+.editor input[readonly],
+.editor .readonly .cm-editor {
+  background: var(--editor-readonly-background);
+  cursor: default;
+}
+
+[data-script='Arab'] .cm-editor {
+  font-size: 15px;
+}

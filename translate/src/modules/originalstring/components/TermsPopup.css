@@ -1,0 +1,16 @@
+.terms-popup {
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
+  font-style: normal;
+  max-width: 500px;
+  position: absolute;
+  z-index: 20;
+}
+
+.terms-popup .terms-list .term:not(.cannot-copy):hover {
+  background-color: var(--highlight-background);
+}
+
+.terms-popup li.term:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,77 @@
+/**
+ * CSS classes related to the multiple item selector widget.
+ */
+.multiple-item-selector {
+  .item {
+    li {
+      cursor: pointer;
+    }
+
+    .sortable li {
+      cursor: grab;
+      cursor: -webkit-grab;
+    }
+  }
+
+  .item.select {
+    float: left;
+    padding-left: 0;
+    width: auto;
+
+    .menu {
+      background: transparent;
+      border-bottom: 1px solid var(--main-border-1);
+      bottom: auto;
+      box-sizing: border-box;
+      display: inline-block;
+      margin: 2px 0 -4px -1px;
+      overflow: auto;
+      padding: 10px 0;
+      position: relative;
+      width: 295px;
+
+      input[type='search'] {
+        border: none;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      ul {
+        height: 170px;
+        margin-bottom: 0;
+
+        li span.code {
+          color: var(--accent-color-alt);
+          float: right;
+          text-align: left;
+          width: auto;
+        }
+      }
+    }
+  }
+
+  .item.select.selected {
+    float: right;
+  }
+
+  .select {
+    text-align: left;
+  }
+
+  label {
+    display: block;
+    padding-bottom: 3px;
+    text-align: left;
+  }
+
+  a:link,
+  a:visited {
+    color: var(--accent-color-alt);
+    float: right;
+    text-transform: uppercase;
+  }
+
+  select {
+    display: none;
+  }
+}

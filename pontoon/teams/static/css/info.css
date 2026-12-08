@@ -1,0 +1,38 @@
+#info-wrapper .edit-info .fas {
+  padding-right: 5px;
+}
+
+#info-wrapper .read-write-info textarea {
+  background: var(--input-background-1);
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  color: var(--text-color);
+  font-weight: 300;
+  margin-bottom: 10px;
+  padding: 5px;
+  width: 100%;
+
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+#info-wrapper .read-write-info .toolbar .subtitle {
+  color: var(--text-secondary-color);
+  float: left;
+  text-transform: uppercase;
+}
+
+#info-wrapper .controls {
+  text-align: right;
+}
+
+#info-wrapper .controls .cancel {
+  display: none;
+  color: var(--accent-color-alt);
+  margin: 9px;
+  text-transform: uppercase;
+}
+
+#info-wrapper .controls .save {
+  display: none;
+}

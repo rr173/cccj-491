@@ -1,0 +1,6 @@
+.translation-length {
+  color: var(--editor-menu-color);
+  float: left;
+  line-height: 22px;
+  padding: 9px 5px;
+}

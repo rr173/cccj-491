@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="{{ theme_class(request) }}">
+  <head>
+    <meta charset="utf-8" />
+
+    <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+
+    <title>{% block title %}Pontoon{% endblock %}</title>
+    <meta name="description" content="Mozilla’s Localization Platform" />
+    <meta name="author" content="Mozilla" />
+
+    <link rel="icon" href="{{ static('img/favicon.ico') }}" sizes="32x32" />
+    <link rel="icon" href="{{ static('img/logo.svg') }}" type="image/svg+xml" />
+    <link
+      rel="apple-touch-icon"
+      href="{{ static('img/apple-touch-icon.png') }}"
+    />
+
+    {% block site_css %}
+      <!-- Inlining CSS mitigates/prevents fouc. -->
+      <style>
+        body {
+          background: #333941;
+        }
+      </style>
+
+      {% stylesheet 'base' %}
+
+      {% block extend_css %}
+      {% endblock %}
+    {% endblock %}
+    {% include "tracker.html" %}
+  </head>
+
+  <body
+    class="{% block class %}{% endblock %}"
+    {% if csrf_token %}data-csrf="{{ csrf_token }}"{% endif %}
+    data-theme="{{ user_theme(request.user) }}"
+    data-editor-theme="{{ user_editor_theme(request.user) }}"
+  >
+    {% block content %}
+      {% include "addon_promotion.html" %}
+      {% include "header.html" %}
+
+      {% block before %}
+      {% endblock %}
+
+      {% block heading %}
+      {% endblock %}
+
+      {% block middle %}
+      {% endblock %}
+
+      {% block bottom %}
+      {% endblock %}
+    {% endblock %}
+
+    <!-- JavaScript at the bottom for fast page loading -->
+    {% block site_js %}
+      {{ providers_media_js(request) }}
+      {% javascript 'base' %}
+
+      {% block extend_js %}
+      {% endblock %}
+    {% endblock %}
+  </body>
+</html>

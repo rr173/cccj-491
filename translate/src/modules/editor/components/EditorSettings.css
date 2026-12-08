@@ -1,0 +1,70 @@
+.editor-settings {
+  float: left;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.editor-settings .selector {
+  cursor: pointer;
+  color: var(--editor-menu-color);
+  font-size: 22px;
+  padding: 9px 5px 9px 0;
+}
+
+.editor-settings .selector:hover {
+  color: var(--accent-color);
+}
+
+.editor-settings .menu {
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--main-border-1);
+  bottom: auto;
+  color: var(--translation-secondary-color);
+  list-style: none;
+  margin: 0;
+  max-height: 318px;
+  overflow: auto;
+  padding: 10px 12px;
+  position: absolute;
+  top: 60px;
+  width: 250px;
+  z-index: 20;
+}
+
+.editor-settings .menu li {
+  color: var(--translation-secondary-color);
+  cursor: pointer;
+  font-weight: 300;
+  padding: 2px 4px;
+}
+
+.editor-settings .menu li:hover {
+  background: var(--highlight-background);
+}
+
+.editor-settings .menu li:hover,
+.editor-settings .menu li:hover a,
+.editor-settings .menu li:active a {
+  color: var(--translation-color);
+}
+
+.editor-settings .menu .horizontal-separator {
+  border-top: 1px solid var(--main-border-1);
+  height: 0;
+  margin: 5px 0;
+  padding: 0;
+}
+
+.editor-settings .menu .check-box .fas {
+  margin-right: 6px;
+}
+
+.editor-settings .menu .check-box .fas:before {
+  color: var(--check-box-off-color);
+  content: '';
+}
+
+.editor-settings .menu .check-box.enabled .fas:before {
+  color: var(--accent-color);
+  content: '';
+}

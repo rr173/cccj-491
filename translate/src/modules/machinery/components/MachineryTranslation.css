@@ -1,0 +1,186 @@
+.machinery .translation {
+  border-bottom: 1px solid var(--main-border-1);
+  cursor: pointer;
+  padding: 10px;
+}
+
+.machinery .translation.cannot-copy {
+  pointer-events: none;
+}
+
+.machinery .translation.cannot-copy .sources.projects {
+  pointer-events: auto;
+}
+
+.machinery .translation:not(.cannot-copy):hover,
+.machinery .translation.selected {
+  background: var(--background-hover-1);
+}
+
+.machinery .translation > header {
+  color: var(--translation-secondary-color);
+  display: block;
+  font-size: 11px;
+  font-weight: 300;
+  padding: 1px 0 5px;
+  text-align: right;
+}
+
+.machinery .translation > header ul {
+  display: inline-block;
+}
+
+.machinery .translation > header ul li {
+  display: inline;
+  padding-left: 3px;
+}
+
+.machinery .translation > header a {
+  pointer-events: auto;
+}
+
+.sources.projects > li:not(:first-child)::before {
+  content: '•';
+  padding-right: 3px;
+}
+
+.machinery
+  .translation
+  > header
+  .sources:not(.projects)
+  > li:not(:first-child)::before {
+  content: '•';
+  padding-right: 3px;
+}
+
+.machinery .translation > header div {
+  cursor: default;
+}
+
+.machinery .translation > header li.ai-refine {
+  position: relative;
+}
+
+.machinery
+  .translation
+  > header
+  .sources:not(.projects)
+  > li.ai-refine::before {
+  content: none;
+}
+
+.machinery .translation > header ul li.ai-refine {
+  padding-left: 0;
+}
+
+.machinery .translation > header li.ai-refine .selected-option {
+  margin-left: 3px;
+  margin-right: 3px;
+  color: var(--accent-color);
+}
+
+.machinery .translation > header li.ai-refine .dropdown-toggle {
+  background: var(--accent-background);
+  border: none;
+  border-radius: 2px;
+  color: var(--fill-text-color);
+  padding: 0 2px;
+}
+
+.machinery .translation > header li.ai-refine .dropdown-title {
+  padding-right: 2px;
+}
+
+.machinery .translation > header li.ai-refine .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: auto;
+  right: 0;
+  width: max-content;
+  padding: 10px 12px;
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--main-border-1);
+  color: var(--translation-secondary-color);
+  overflow: hidden;
+  list-style: none;
+}
+
+.machinery .translation > header li.ai-refine .dropdown-menu li {
+  padding: 2px 4px;
+  text-align: left;
+  display: block;
+  white-space: nowrap;
+}
+
+.machinery .translation > header li.ai-refine .dropdown-menu li:hover {
+  background: var(--highlight-background);
+  color: var(--translation-color);
+}
+
+.machinery
+  .translation
+  > header
+  li.ai-refine
+  .dropdown-menu
+  li.horizontal-separator {
+  border-top: 1px solid var(--main-border-1);
+  height: 0;
+  margin: 5px 0;
+  padding: 0;
+}
+
+.machinery .translation > header .quality::after {
+  content: '•';
+  color: var(--translation-secondary-color);
+  padding-left: 3px;
+}
+
+.machinery .translation > header .quality,
+.machinery .translation > header sup {
+  color: var(--accent-color-alt);
+}
+
+.machinery .translation > header .projects {
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.machinery .translation p {
+  color: var(--translation-color);
+  min-height: 22px;
+  text-align: start;
+  white-space: pre-wrap;
+}
+
+.machinery .translation p.original {
+  color: var(--translation-secondary-color);
+}
+
+.machinery .translation p.suggestion .fa-spin {
+  color: var(--translation-secondary-color);
+}
+
+/* Composed multi-value suggestions: rendered as labeled fields, mirroring the
+   original string panel (.fluent-rich-string base styles are shared). */
+.machinery .translation table.fluent-rich-string {
+  padding: 0;
+  margin: 0;
+  color: var(--translation-color);
+}
+
+.machinery .translation table.fluent-rich-string.original {
+  color: var(--translation-secondary-color);
+  margin-bottom: 4px;
+}
+
+.machinery .translation table.fluent-rich-string td {
+  vertical-align: top;
+}
+
+.machinery .translation table.fluent-rich-string td > span {
+  display: block;
+  line-height: 22px;
+  white-space: pre-wrap;
+}

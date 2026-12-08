@@ -1,0 +1,596 @@
+#main .container > div {
+  float: left;
+}
+
+#main .container .left-column {
+  color: var(--text-soft-color);
+  margin-right: 30px;
+  width: 260px;
+}
+
+#main .container .right-column {
+  width: 690px;
+}
+
+/* Sidebar */
+
+#main .container .left-column .block {
+  padding: 8px 0;
+}
+
+#main .container .left-column hr {
+  border-color: var(--main-border-1);
+  margin: 8px 0;
+}
+
+h2 {
+  color: var(--text-color);
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.4em;
+  text-transform: none;
+}
+
+.avatar img.rounded {
+  border-color: var(--panel-background);
+}
+
+.avatar .status {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: absolute;
+  bottom: 3px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background: var(--panel-background);
+  color: var(--danger-color);
+}
+
+.avatar .status span {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.display-name {
+  font-size: 24px;
+  padding-bottom: 0;
+  overflow-wrap: break-word;
+}
+
+.username {
+  color: var(--accent-color-alt);
+  line-height: 1.4em;
+  font-size: 20px;
+  font-weight: 300;
+  overflow-wrap: break-word;
+}
+
+.bio {
+  font-size: 16px;
+  line-height: 1.4em;
+  overflow-wrap: break-word;
+}
+
+.item-with-icon {
+  color: var(--text-tertiary-color);
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.8em;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.item-with-icon .icon {
+  font-size: 16px;
+  padding-right: 5px;
+}
+
+.permissions .item-with-icon .icon {
+  font-size: 24px;
+  vertical-align: bottom;
+}
+
+.item-with-icon a {
+  color: var(--text-tertiary-color);
+  font-weight: normal;
+}
+
+.item-with-icon a:hover {
+  color: var(--accent-color);
+}
+
+.item-with-icon .stress {
+  color: var(--accent-color-alt);
+}
+
+.account-status-heading {
+  margin-bottom: 8px;
+}
+
+.personal-information form .disable-reason {
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.personal-information .button {
+  background: var(--button-background-1);
+  border-radius: 3px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: normal;
+  height: 32px;
+  padding: 8px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.achievements .block {
+  font-size: 0;
+}
+
+.achievements .badge-wrapper {
+  position: relative;
+  display: inline-block;
+  margin: 10px 7px 0 0;
+}
+
+.achievements .badge-wrapper:last-child {
+  margin-right: 0;
+}
+
+.achievements img.badge {
+  border: 2px solid var(--main-border-1);
+  border-radius: 50%;
+}
+
+.achievements .badge-level {
+  position: absolute;
+  user-select: none;
+  bottom: 5px;
+  left: 2px;
+  background: var(--icon-background-1);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+h4 {
+  font-size: 14px;
+}
+
+h4.superuser {
+  border: 1px solid var(--user-admin);
+  border-radius: 16px;
+  line-height: 30px;
+  text-align: center;
+  color: var(--user-admin);
+}
+
+/* Approval Ratio */
+
+#insights {
+  float: left;
+  width: 476px;
+}
+
+#insights .block {
+  padding: 20px;
+}
+
+#insights h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#insights .chart-group {
+  width: 1000px;
+  overflow: hidden;
+  transition: margin 0.4s ease-in-out;
+}
+
+#insights .chart-group .chart-item {
+  float: left;
+  padding-right: 60px;
+}
+
+#insights .chart-group-navigation {
+  text-align: center;
+}
+
+#insights .chart-group-navigation ul li {
+  cursor: pointer;
+  display: inline-block;
+  margin: 15px 15px 0;
+}
+
+#insights .chart-group-navigation ul li .icon {
+  background-color: var(--background-1);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  height: 12px;
+  width: 12px;
+}
+
+#insights .chart-group-navigation ul li .label {
+  color: var(--inactive-control-color);
+  cursor: pointer;
+  font-weight: bold;
+  vertical-align: text-top;
+}
+
+#insights .chart-group-navigation ul li.active .icon {
+  background-color: var(--accent-background);
+}
+
+#insights .chart-group-navigation ul li.active .label {
+  color: var(--text-color);
+}
+
+#insights h3 .tooltip li.current-month::marker {
+  color: var(--forest-green-1);
+}
+
+#insights h3 .tooltip li.twelve-month-average::marker {
+  color: var(--status-translated);
+}
+
+/* Stats */
+
+#stats {
+  border-radius: 6px;
+  background: var(--panel-background);
+  box-sizing: border-box;
+  float: right;
+  padding: 20px;
+  text-align: right;
+  width: 184px;
+}
+
+#stats > div {
+  font-weight: 300;
+  margin-bottom: 38px;
+}
+
+#stats > div:last-child {
+  margin-bottom: 0;
+}
+
+#stats > div span {
+  color: var(--text-secondary-color);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+#stats > div.translated span {
+  color: var(--status-translated-alt);
+}
+
+#stats > div.unreviewed span {
+  color: var(--status-unreviewed-color);
+}
+
+#stats > div p {
+  color: var(--text-color);
+  font-size: 25px;
+}
+
+/* Stats when Approval rates not visible */
+
+#stats:first-child {
+  text-align: center;
+  width: 100%;
+}
+
+#stats:first-child div {
+  margin: 0;
+  display: inline-block;
+  text-align: center;
+}
+
+#stats:first-child div:first-child {
+  float: left;
+  text-align: left;
+}
+
+#stats:first-child div:last-child {
+  float: right;
+  text-align: right;
+}
+
+/* Contribution Graph */
+
+#contributions {
+  margin-top: 50px;
+}
+
+#contributions .type-selector {
+  float: right;
+  padding-left: 0;
+  width: 260px;
+}
+
+#contributions .type-selector .selector {
+  font-size: 16px;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+}
+
+#contributions .type-selector .selector .icon {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+}
+
+#contributions .type-selector .menu {
+  background: var(--popup-background-1);
+  bottom: auto;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#contributions .type-selector .menu li span {
+  color: var(--text-secondary-color);
+  width: 100%;
+}
+
+#contributions .header h3 {
+  float: left;
+  line-height: 32px;
+}
+
+#contributions h3,
+#timeline h3 {
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+#contribution-graph rect.day:hover,
+#contribution-graph rect.day.selected {
+  stroke-width: 1;
+  stroke: var(--chart-hover-border);
+}
+
+#contributions .graph-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#contributions .graph-main {
+  flex: 1;
+  min-width: 0;
+}
+
+#contributions .year-selector {
+  flex: 0 0 auto;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  width: 65px;
+}
+
+#contributions .year-selector .year {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  display: block;
+  font-size: 11px;
+  font-weight: 300;
+  margin-bottom: 2px;
+  padding: 4px 8px;
+  text-align: right;
+  white-space: nowrap;
+  width: 100%;
+}
+
+#contributions .year-selector .year:hover,
+#contributions .year-selector .year.active {
+  background: var(--background-highlight-2);
+  color: var(--text-color);
+}
+
+svg.js-calendar-graph-svg {
+  fill: var(--text-secondary-color);
+  font-weight: 100;
+  width: 100%;
+  height: auto;
+  max-width: 702px;
+}
+
+.svg-tip {
+  display: none;
+  padding: 10px;
+  background: var(--tooltip-background);
+  color: var(--tooltip-secondary-color);
+  font-size: 12px;
+  position: absolute;
+  z-index: 99999;
+  text-align: center;
+  border-radius: 3px;
+}
+
+.svg-tip:after {
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  height: 5px;
+  width: 5px;
+  bottom: -10px;
+  margin: 0 0 0 -5px;
+  content: ' ';
+  border: 5px solid transparent;
+  border-top-color: var(--tooltip-background);
+}
+
+/* Contribution Timeline */
+
+#timeline {
+  color: var(--text-tertiary-color);
+  margin-top: 40px;
+}
+
+#timeline h3 {
+  padding-bottom: 5px;
+}
+
+#timeline .contribution-group {
+  border-left: 2px solid var(--panel-background);
+  margin-left: 20px;
+  padding: 15px 0 5px 30px;
+}
+
+#timeline .contribution-type {
+  margin-bottom: 20px;
+}
+
+#timeline .contribution-month {
+  margin-left: -45px;
+  margin-bottom: 10px;
+  background-color: var(--background-1);
+  padding: 10px 0 10px;
+  font-weight: bold;
+}
+
+#timeline .heading {
+  background: var(--panel-background);
+  border-radius: 6px 6px 0 0;
+  color: var(--text-soft-color);
+  padding: 20px 20px 0;
+  position: relative;
+}
+
+#timeline .heading:after {
+  position: absolute;
+  left: -14px;
+  bottom: 2px;
+  content: ' ';
+  border: 7px solid transparent;
+  border-right-color: var(--panel-background);
+}
+
+#timeline .heading .icon {
+  background: var(--panel-background);
+  border: 2px solid var(--background-1);
+  box-sizing: border-box;
+  display: block;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  padding: 8px;
+  position: absolute;
+  top: 10px;
+  left: -49px;
+}
+
+#timeline .heading .icon:before {
+  color: var(--text-tertiary-color);
+  font-size: 16px;
+}
+
+#timeline .heading .icon.user-translations:before {
+  content: '\f044';
+}
+
+#timeline .heading .icon.user-reviews:before {
+  content: '\f058';
+}
+
+#timeline .heading .icon.peer-reviews:before {
+  content: '\f2b6';
+}
+
+#timeline .localizations {
+  background: var(--panel-background);
+  border-radius: 0 0 6px 6px;
+  list-style: none;
+  margin: 0;
+  padding: 20px 10px;
+}
+
+#timeline .localizations li {
+  line-height: 1.8em;
+}
+
+#timeline .localizations li a:hover {
+  background: var(--panel-hover-background);
+}
+
+#timeline .localizations li a,
+#timeline .localizations li .unlinked {
+  display: block;
+  font-weight: 300;
+  padding: 0 10px;
+}
+
+#timeline .localizations li a {
+  color: var(--text-secondary-color);
+}
+
+#timeline .localizations li .unlinked,
+#timeline .localizations li .unlinked .stress {
+  color: var(--text-tertiary-color);
+}
+
+#timeline .localizations li a .stress {
+  color: var(--accent-color-alt);
+}
+
+#timeline .localizations li a .contribution-count,
+#timeline .localizations li .unlinked .contribution-count {
+  color: var(--text-tertiary-color);
+  float: right;
+}
+
+#timeline .month-label {
+  color: var(--text-tertiary-color);
+}
+
+#show-more {
+  background: var(--button-background-1);
+  font-size: 16px;
+  font-weight: normal;
+  height: 32px;
+  text-transform: uppercase;
+  width: 100%;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-secondary-color);
+  margin-top: 20px;
+}
+
+#show-more:hover {
+  color: var(--text-color);
+}
+
+#account-status-form {
+  margin-top: 8px;
+}
+
+#account-status-form button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-secondary-color);
+}
+
+#account-status-form button:hover {
+  color: var(--text-color);
+}

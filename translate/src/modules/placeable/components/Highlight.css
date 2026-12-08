@@ -1,0 +1,13 @@
+mark.placeable {
+  background: var(--placeable-background);
+  border: 1px solid var(--placeable-border);
+  border-radius: 2px;
+  color: var(--placeable-color);
+  font-style: normal;
+  font-weight: normal;
+  margin: 0 1px;
+}
+
+mark.placeable [aria-hidden='true'] {
+  user-select: none;
+}

@@ -1,0 +1,14 @@
+name: SSDLC Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  code-security-analysis:
+    permissions:
+      security-events: write
+    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@474fe947e3c14267272d449c41190d6d515c0aff # v1.4

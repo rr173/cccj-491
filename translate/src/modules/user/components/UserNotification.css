@@ -1,0 +1,167 @@
+.user-notification {
+  border-top: 1px solid var(--main-border-1);
+  cursor: default;
+  padding: 0;
+}
+
+.user-notification:first-child {
+  border-color: var(--popup-background-2);
+}
+
+.user-notification:first-child:hover {
+  border-color: var(--main-border-1);
+}
+
+.user-notification.unread {
+  background: var(--highlight-background);
+}
+
+.user-notification.read {
+  animation-duration: 1s;
+  animation-name: fadeout-background;
+}
+
+@keyframes fadeout-background {
+  0% {
+    background: var(--highlight-background);
+  }
+
+  100% {
+    background: var(--popup-background-2);
+  }
+}
+
+.user-notification .item-content {
+  display: block;
+  padding: 10px;
+}
+
+.user-notification span {
+  color: var(--translation-color);
+  float: none;
+}
+
+.user-notification a {
+  color: var(--notification-link-color);
+  display: inline;
+}
+
+.user-notification .verb {
+  color: var(--translation-color);
+  padding: 0 3px;
+}
+
+.user-notification .message .positive {
+  color: var(--success-color);
+}
+
+.user-notification .message .negative {
+  color: var(--danger-color);
+}
+
+.user-notification table {
+  color: var(--translation-secondary-color);
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+}
+
+.user-notification tbody {
+  font-weight: 300;
+}
+
+.user-notification thead tr {
+  border-bottom: 1px solid var(--main-border-1);
+}
+
+.user-notification th {
+  color: var(--translation-secondary-color);
+  padding: 10px;
+  text-transform: uppercase;
+}
+
+.user-notification td {
+  padding: 15px 10px;
+}
+
+.user-notification .message {
+  padding: 10px;
+}
+
+.user-notification .message.report {
+  padding: 0;
+}
+
+.user-notification .message.trim,
+.user-notification .message.trim p {
+  pointer-events: none;
+  color: var(--translation-secondary-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-notification .message.trim a {
+  color: var(--translation-secondary-color);
+}
+
+.user-notification .message.trim p {
+  padding: 0;
+}
+
+/* Users can include HTML tags in their messages */
+.user-notification .message h1,
+.user-notification .message h2,
+.user-notification .message h3,
+.user-notification .message h4,
+.user-notification .message h5,
+.user-notification .message h6 {
+  color: var(--translation-color);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: bold;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.user-notification .message h1 {
+  font-size: 18px;
+}
+
+.user-notification .message h2 {
+  font-size: 16px;
+}
+
+.user-notification .message p {
+  padding: 10px 0;
+}
+
+.user-notification .message ol {
+  margin-left: 20px;
+}
+
+.user-notification .message ul {
+  list-style: disc;
+  margin: 0;
+  padding: 10px 0 10px 20px;
+}
+
+.user-notification .message ul li {
+  padding: 2px 4px;
+}
+/* End message styling */
+
+.user-notification .timeago,
+.user-notification .date-display {
+  color: var(--translation-tertiary-color);
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  margin-top: 8px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.user-notification .deleted {
+  color: var(--translation-tertiary-color);
+}

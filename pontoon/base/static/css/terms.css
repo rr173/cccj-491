@@ -1,0 +1,22 @@
+#main .container {
+  color: var(--text-secondary-color);
+  font-size: 16px;
+  font-weight: 300;
+}
+
+#main a:link,
+#main a:visited {
+  color: var(--accent-color-alt);
+}
+
+#main p,
+#main dd {
+  margin-bottom: 40px;
+  line-height: 1.5em;
+}
+
+#main dt {
+  color: var(--text-color);
+  font-size: 28px;
+  padding-bottom: 10px;
+}

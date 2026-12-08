@@ -1,0 +1,75 @@
+.metadata {
+  color: var(--translation-secondary-color);
+  font-size: 12px;
+  font-style: italic;
+  min-height: 114px;
+  line-height: 22px;
+}
+
+.metadata h2 {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 11px;
+  margin-top: 6px;
+  padding-bottom: 2px;
+}
+
+.metadata .title {
+  color: var(--translation-subtitle-color);
+}
+
+.metadata div a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.metadata .comment .content p {
+  display: inline;
+}
+
+.metadata div .divider {
+  font-style: normal;
+  font-weight: 100;
+  margin: 0 3px;
+}
+
+.metadata ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.metadata button {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-style: italic;
+  padding: 0 0 0 2px;
+}
+
+.metadata .resource-comment {
+  display: flex;
+}
+
+.metadata .resource-comment .comment {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata .resource-comment .comment.expanded {
+  white-space: normal;
+}
+
+.metadata .resource-comment button {
+  white-space: nowrap;
+}
+
+.metadata .context a {
+  color: var(--translation-secondary-color);
+}
+
+.metadata .context a:hover {
+  color: var(--accent-color);
+}

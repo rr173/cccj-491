@@ -1,0 +1,147 @@
+{% import "widgets/signin.html" as SignIn with context %}
+{% import "widgets/signout.html" as SignOut with context %}
+{% import "widgets/profile.html" as Profile with context %}
+{% import "widgets/theme_toggle.html" as ThemeToggle %}
+{% import "contributors/widgets/notifications_menu.html" as Notifications with context %}
+
+<header>
+  <ul class="notification">
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="container">
+    <nav>
+      <a href="{{ url('pontoon.homepage') }}" class="logo"
+        ><img src="{{ static('img/logo.svg') }}" width="26" height="32"
+      /></a>
+
+      <ul class="links">
+        <li><a href="{{ url('pontoon.teams') }}">Teams</a></li>
+        <li><a href="{{ url('pontoon.projects') }}">Projects</a></li>
+        <li><a href="{{ url('pontoon.contributors') }}">Contributors</a></li>
+        {% if user.is_authenticated and user.is_superuser %}
+          <li>
+            <a href="{{ url('pontoon.messaging.compose') }}">Messaging</a>
+          </li>
+        {% endif %}
+        <li><a href="{{ url('pontoon.search') }}">Search</a></li>
+      </ul>
+
+      <div class="right">
+        {{ Notifications.menu() }}
+
+        {% if not user.is_authenticated %}
+          <div class="sign-in-header">{{ SignIn.button() }}</div>
+        {% endif %}
+
+        <div id="profile" class="select">
+          {{ Profile.button() }}
+          <div class="menu">
+            <ul>
+              {{ Profile.top_menu() }}
+
+              {% if user.is_authenticated %}
+                <li class="appearance clearfix">
+                  <p class="help">Choose appearance</p>
+                  {{ ThemeToggle.button(user, long_name=False) }}
+                </li>
+
+                <li class="horizontal-separator"></li>
+              {% endif %}
+
+              <li>
+                <a
+                  href="{{ url('pontoon.terms') }}"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><i class="fas fa-gavel fa-fw"></i>Terms of Use</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mozilla/pontoon/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><i class="fab fa-github fa-fw"></i>Hack it on GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mozilla/pontoon/discussions"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><i class="fas fa-comment-dots fa-fw"></i>Give Feedback</a
+                >
+              </li>
+              <li>
+                <a
+                  href="{{ url('pontoon.docs') }}"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><i class="fas fa-life-ring fa-fw"></i>Help</a
+                >
+              </li>
+
+              {% if user.is_authenticated %}
+                <li class="horizontal-separator"></li>
+              {% endif %}
+
+              {% if perms.base.can_manage_project %}
+                <li>
+                  <a href="{{ url('pontoon.admin') }}"
+                    ><i class="fas fa-wrench fa-fw"></i>Admin</a
+                  >
+                </li>
+                {% if project and not project.is_db_project %}
+                  <li>
+                    <a href="{{ url('pontoon.admin.project', project.slug) }}"
+                      ><i class="fas fa-wrench fa-fw"></i>Admin &middot; Current
+                      Project</a
+                    >
+                  </li>
+                {% endif %}
+                <li>
+                  <a href="{{ url('pontoon.sync.log') }}"
+                    ><i class="fas fa-sync-alt fa-fw"></i>Sync Log</a
+                  >
+                </li>
+              {% endif %}
+
+              {% if user.is_authenticated %}
+                <li>
+                  <a href="{{ url('pontoon.contributors.settings') }}"
+                    ><i class="fas fa-cog fa-fw"></i>Settings</a
+                  >
+                </li>
+
+                {% if settings.AUTHENTICATION_METHOD == 'django' %}
+                  <li id="standalone-sign-out">
+                    <form action="{{ url('standalone_logout') }}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" title="{{ user.email|nospam }}">
+                        <i class="fas fa-sign-out-alt fa-fw"></i>Sign out
+                      </button>
+                    </form>
+                  </li>
+                {% else %}
+                  <li id="sign-out">
+                    <a
+                      href="{{ url('account_logout') }}"
+                      title="{{ user.email|nospam }}"
+                      >{{ SignOut.csrf_form() }}<i
+                        class="fas fa-sign-out-alt fa-fw"
+                      ></i
+                      >Sign out</a
+                    >
+                  </li>
+                {% endif %}
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

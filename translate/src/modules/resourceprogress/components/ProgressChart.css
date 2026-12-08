@@ -1,0 +1,11 @@
+.progress-chart canvas {
+  border-radius: 100%;
+}
+
+.progress-chart:hover .selector canvas {
+  background: var(--highlight-background);
+}
+
+.progress-chart .menu canvas {
+  margin: 10px auto;
+}
