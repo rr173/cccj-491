@@ -198,11 +198,13 @@ def test_batch_find_and_replace_valid_translations(
         replace="Replaced translation",
     )
 
-    assert response.json() == {
-        "count": 1,
-        "invalid_translation_count": 0,
-        "badge_update": {},
-    }
+    assert response.status_code == 200
+    response_data = response.json()
+    assert response_data["count"] == 1
+    assert response_data["invalid_translation_count"] == 0
+    assert response_data["badge_update"] == {}
+    assert response_data["batch_id"]
+    assert response_data["batch_uuid"]
 
     translation = translation_dtd_unapproved.entity.translation_set.last()
 
@@ -228,11 +230,14 @@ def test_batch_find_and_replace_invalid_translations(
         replace="%$#%>",
     )
 
-    assert response.json() == {
-        "count": 0,
-        "invalid_translation_count": 1,
-        "badge_update": {},
-    }
+    assert response.status_code == 200
+    response_data = response.json()
+    assert response_data["count"] == 0
+    assert response_data["invalid_translation_count"] == 1
+    assert response_data["badge_update"] == {}
+    # A batch is still recorded (with a check_failed item) even though no
+    # translation was applied.
+    assert response_data["batch_id"]
 
     translation = translation_dtd_unapproved.entity.translation_set.last()
 

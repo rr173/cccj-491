@@ -249,6 +249,7 @@ INSTALLED_APPS = (
     "pontoon.administration",
     "pontoon.api",
     "pontoon.base",
+    "pontoon.batch",
     "pontoon.contributors",
     "pontoon.checks",
     "pontoon.insights",

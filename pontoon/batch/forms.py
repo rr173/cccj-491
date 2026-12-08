@@ -43,3 +43,24 @@ class BatchActionsForm(forms.Form):
 
     def clean_other_locale(self):
         return self.decode_field("other_locale")
+
+
+class RollbackPreviewForm(forms.Form):
+    """Arguments for the rollback preview endpoint.
+
+    ``batch`` is the id of a ``ReplaceBatch`` created by the replace entry.
+    ``entities`` is an optional comma-separated list of explicitly selected
+    entity ids; when omitted, every item of the batch is previewed.
+    """
+
+    batch = forms.IntegerField()
+    entities = forms.CharField(required=False)
+
+    def clean_entities(self):
+        return utils.split_ints(self.cleaned_data["entities"])
+
+
+class RollbackExecuteForm(forms.Form):
+    """Arguments for the rollback execute endpoint."""
+
+    preview_token = forms.UUIDField()

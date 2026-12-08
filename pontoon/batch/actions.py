@@ -15,6 +15,7 @@ from pontoon.base.models import (
 from pontoon.base.models.translation import TranslationQuerySet
 from pontoon.base.user_utils import get_pretranslation_authors
 from pontoon.batch import utils
+from pontoon.batch.snapshots import translation_snapshot
 from pontoon.checks.libraries import run_checks
 from pontoon.checks.utils import bulk_run_checks
 from pontoon.messaging.notifications import send_badge_notification
@@ -213,7 +214,8 @@ def replace_translations(
         old_translations,
         translations_to_create,
         invalid_translation_pks,
-    ) = utils.find_and_replace(translations, find, replace, user)
+        replace_records,
+    ) = utils.collect_find_and_replace(translations, find, replace, user)
 
     count, translated_resources, changed_entities = utils.get_translations_info(
         old_translations,
@@ -230,7 +232,7 @@ def replace_translations(
         )
         for t in old_translations
     ]
-    ActionLog.objects.bulk_create(actions_to_log)
+    old_action_logs = ActionLog.objects.bulk_create(actions_to_log)
 
     # Remove any TM entries of old translations that will get rejected.
     # Must be executed before translations set changes.
@@ -265,7 +267,21 @@ def replace_translations(
         )
         for t in changed_translations
     ]
-    ActionLog.objects.bulk_create(actions_to_log)
+    new_action_logs = ActionLog.objects.bulk_create(actions_to_log)
+
+    # Enrich per-entry records with the created translation pks, the
+    # post-batch state snapshot and the ids of the batch's own audit logs.
+    old_log_pk_by_translation = {log.translation_id: log.pk for log in old_action_logs}
+    new_log_pk_by_translation = {log.translation_id: log.pk for log in new_action_logs}
+    applied_records = [r for r in replace_records if r["outcome"] == "applied"]
+    for record in applied_records:
+        new_translation = record["new_translation"]
+        record["new_translation_pk"] = new_translation.pk
+        record["after_state"] = translation_snapshot(new_translation)
+        record["batch_action_log_ids"] = [
+            old_log_pk_by_translation[record["old_translation_pk"]],
+            new_log_pk_by_translation[new_translation.pk],
+        ]
 
     # Send Translation Champion Badge notification information
     after_level = badges_translation_level(user)
@@ -289,6 +305,7 @@ def replace_translations(
         "changed_translation_pks": changed_translation_pks,
         "invalid_translation_pks": invalid_translation_pks,
         "badge_update": badge_update,
+        "replace_records": replace_records,
     }
 
 

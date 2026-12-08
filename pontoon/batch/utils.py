@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from pontoon.base.models import Entity, Resource, User
 from pontoon.base.models.translation import TranslationQuerySet
+from pontoon.batch.snapshots import translation_snapshot
 from pontoon.checks import DB_FORMATS
 from pontoon.checks.libraries import run_checks
 from pontoon.translations.utils import parse_source_string_to_json
@@ -82,22 +83,51 @@ def find_and_replace(
         - a list of PKs of translations with errors
 
     """
+    old_translations, translations_to_create, invalid_pks, _records = (
+        collect_find_and_replace(translations, find, replace, user)
+    )
+    return old_translations, translations_to_create, invalid_pks
+
+
+def collect_find_and_replace(
+    translations: TranslationQuerySet, find: str, replace: str, user: User
+):
+    """Same as :func:`find_and_replace`, but also return per-entry records.
+
+    The fourth return value is a list of dicts with one entry per active
+    translation that matched ``find`` (in processing order):
+
+    * ``entity_pk`` / ``old_translation_pk`` identify the entry;
+    * ``outcome`` is one of ``applied``, ``unchanged`` or ``check_failed``;
+    * ``before_state`` is a JSON-safe snapshot of the old translation taken
+      before any mutation;
+    * ``new_translation`` is the unsaved (later bulk-created) clone for
+      ``applied`` records, or ``None`` otherwise.
+
+    Entries selected by the caller whose active translation does not contain
+    ``find`` are not present in this list and are recorded as ``unchanged``
+    by the batch persistence layer.
+    """
     translations = translations.filter(string__contains=find)
 
     # No matches found
     if translations.count() == 0:
-        return translations, [], []
+        return translations, [], [], []
 
     # Create translations' clones and replace strings
     now = timezone.now()
     translations_to_create = []
     translations_with_errors = []
     translation_pks_to_exclude = []
+    records = []
 
     # To speed-up error checks, translations will prefetch additional fields
     translations = translations.for_checks(only_db_formats=False)
 
     for translation in translations:
+        # Snapshot the current state before the batch mutates anything.
+        before_state = translation_snapshot(translation)
+
         # Cache the old value to identify changed translations
         new_translation = deepcopy(translation)
 
@@ -112,6 +142,15 @@ def find_and_replace(
         # If no changes are made, store PK to exclude later
         if new_translation.string == translation.string:
             translation_pks_to_exclude.append(translation.pk)
+            records.append(
+                {
+                    "entity_pk": translation.entity_id,
+                    "old_translation_pk": translation.pk,
+                    "outcome": "unchanged",
+                    "before_state": before_state,
+                    "new_translation": None,
+                }
+            )
             continue
 
         new_translation.pk = None  # Create new translation
@@ -146,8 +185,26 @@ def find_and_replace(
 
         if errors:
             translations_with_errors.append(translation.pk)
+            records.append(
+                {
+                    "entity_pk": translation.entity_id,
+                    "old_translation_pk": translation.pk,
+                    "outcome": "check_failed",
+                    "before_state": before_state,
+                    "new_translation": None,
+                }
+            )
         else:
             translations_to_create.append(new_translation)
+            records.append(
+                {
+                    "entity_pk": translation.entity_id,
+                    "old_translation_pk": translation.pk,
+                    "outcome": "applied",
+                    "before_state": before_state,
+                    "new_translation": new_translation,
+                }
+            )
 
     if translation_pks_to_exclude:
         translations = translations.exclude(pk__in=translation_pks_to_exclude)
@@ -159,4 +216,5 @@ def find_and_replace(
         translations,
         translations_to_create,
         translations_with_errors,
+        records,
     )
